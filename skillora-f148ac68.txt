@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skillora | Professional CV Design</title>
+<style>
+:root{--navy:#0C1D4B;--dark:#0F1F2E;--slate:#26425A;--mauve:#C38EB4;--pink:#E1CBD7;--blue:#86A8CF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Roboto,'Noto Sans',Arial,sans-serif;background:var(--dark);color:var(--pink);line-height:1.6}
+a{text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(160deg,var(--navy),var(--dark));padding:28px 0 90px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--slate);opacity:.55;right:-120px;top:-140px}
+header:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--mauve);opacity:.25;left:-90px;bottom:-90px}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.logo{font-weight:800;font-size:26px;letter-spacing:1px;color:var(--pink)}
+.logo span{color:var(--mauve)}
+.nav a{color:var(--blue);margin-left:22px;font-weight:600;font-size:15px}
+.hero{position:relative;z-index:1;padding-top:70px;max-width:640px}
+.badge{display:inline-block;background:var(--mauve);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:2px;padding:7px 18px;border-radius:30px}
+h1{font-size:46px;line-height:1.15;color:#fff;margin:22px 0 16px}
+h1 em{font-style:normal;color:var(--mauve)}
+.hero p{font-size:18px;color:var(--pink);margin-bottom:30px}
+.btn{display:inline-block;background:var(--mauve);color:var(--navy);font-weight:800;padding:15px 34px;border-radius:40px;font-size:17px;transition:.2s}
+.btn:hover{background:var(--pink);transform:translateY(-2px)}
+.btn.alt{background:transparent;border:2px solid var(--blue);color:var(--blue);margin-left:12px}
+section{padding:70px 0}
+h2{font-size:32px;color:#fff;margin-bottom:10px}
+h2 + .sub{color:var(--blue);margin-bottom:34px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--slate);border-radius:20px;padding:28px;border-top:5px solid var(--mauve)}
+.card:nth-child(2){border-color:var(--blue)}.card:nth-child(3){border-color:var(--pink)}
+.card h3{color:#fff;font-size:20px;margin-bottom:8px}
+.card p{color:var(--pink);font-size:15.5px}
+.alt-sec{background:var(--navy)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:var(--dark);border-radius:20px;padding:26px 24px}
+.step:before{counter-increment:s;content:counter(s);display:flex;width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--navy);font-weight:800;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{color:#fff;font-size:18px;margin-bottom:6px}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.who span{background:var(--pink);color:var(--navy);font-weight:700;padding:10px 20px;border-radius:30px;font-size:15px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.about p{margin-bottom:14px;font-size:17px}
+.stat{background:linear-gradient(135deg,var(--pink),var(--blue));color:var(--navy);border-radius:24px;padding:34px;font-size:22px;font-weight:800;line-height:1.35}
+.stat small{display:block;font-size:15px;font-weight:600;margin-top:12px;color:var(--slate)}
+.contact{background:linear-gradient(135deg,var(--pink),var(--blue));color:var(--navy);text-align:center;padding:80px 0}
+.contact h2{color:var(--navy)}
+.contact p{font-size:18px;margin:8px 0 28px}
+.contact .btn{background:var(--navy);color:var(--pink);font-size:19px}
+.contact .btn:hover{background:var(--slate)}
+.mail{margin-top:18px;font-weight:700;color:var(--slate)}
+footer{background:var(--dark);text-align:center;padding:26px;color:var(--blue);font-size:14px}
+.price-sec{background:var(--navy)}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:640px}
+.price{background:var(--slate);border-radius:22px;padding:30px;text-align:center;border-top:5px solid var(--mauve)}
+.price+.price{border-color:var(--blue)}
+.price .tag{display:inline-block;background:var(--pink);color:var(--navy);font-weight:800;font-size:12px;letter-spacing:1.5px;padding:5px 14px;border-radius:20px}
+.price h3{color:#fff;margin:14px 0 4px;font-size:20px}
+.price .amt{font-size:52px;font-weight:800;color:var(--mauve);line-height:1.1}
+.price+.price .amt{color:var(--blue)}
+.price .cur{font-size:16px;color:var(--pink)}
+.note{margin-top:20px;color:var(--blue);font-size:15px}
+
+.price{cursor:pointer;transition:.2s}.price:hover{transform:translateY(-4px);background:#2d4d69}
+.price .order{margin-top:16px;display:inline-block;background:var(--mauve);color:var(--navy);font-weight:800;padding:9px 22px;border-radius:30px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(15,31,46,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.open{display:flex}
+.box{background:var(--pink);color:var(--navy);border-radius:24px;padding:30px;width:100%;max-width:480px;max-height:92vh;overflow:auto;position:relative}
+.box h3{font-size:24px;margin-bottom:4px}
+.box .plan{color:var(--slate);font-weight:700;margin-bottom:16px}
+.box label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.box input,.box textarea{width:100%;padding:12px 14px;border:2px solid var(--blue);border-radius:12px;font:inherit;background:#fff;color:var(--navy)}
+.box textarea{min-height:120px;resize:vertical}
+.box button.send{margin-top:18px;width:100%;border:0;cursor:pointer;background:var(--navy);color:var(--pink);font-weight:800;font-size:17px;padding:14px;border-radius:30px}
+.box button.send:disabled{opacity:.6}
+.x{position:absolute;right:16px;top:10px;background:none;border:0;font-size:30px;cursor:pointer;color:var(--slate)}
+.msg{margin-top:12px;font-weight:700;text-align:center}
+@media(max-width:700px){h1{font-size:34px}.about{grid-template-columns:1fr}.nav{display:none}.btn.alt{margin:12px 0 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="logo">Skill<span>ora</span></div>
+  <div class="nav"><a href="#services">Services</a><a href="#how">How it works</a><a href="#pricing">Prices</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
+  <div class="hero">
+   <span class="badge">NOW OPEN</span>
+   <h1>Your CV is the first step to your <em>next job</em></h1>
+   <p>We design professional, ATS-friendly CVs in Arabic and English, so your skills get seen and you get the interview.</p>
+   <a class="btn" href="#contact">Send us a message</a><a class="btn alt" href="#services">Our services</a>
+  </div>
+ </div>
+</header>
+
+<section id="services"><div class="wrap">
+ <h2>Our Skills</h2><p class="sub">Everything your CV needs to stand out.</p>
+ <div class="grid">
+  <div class="card"><h3>Professional writing</h3><p>Clear, confident wording that shows your experience and strengths the right way.</p></div>
+  <div class="card"><h3>Modern, organized layout</h3><p>A clean design that is easy to read in seconds, with nothing cluttered.</p></div>
+  <div class="card"><h3>ATS-compatible</h3><p>Built to pass the applicant tracking systems that many companies use to filter CVs.</p></div>
+ </div>
+</div></section>
+
+<section class="alt-sec" id="how"><div class="wrap">
+ <h2>How it works</h2><p class="sub">Simple and fast.</p>
+ <div class="steps">
+  <div class="step"><h3>Send us your details</h3><p>Tell us about your education, experience and the job you want.</p></div>
+  <div class="step"><h3>We write and design</h3><p>We build your CV in Arabic, English, or both.</p></div>
+  <div class="step"><h3>Review and refine</h3><p>You check it, we adjust until it feels right.</p></div>
+  <div class="step"><h3>Apply with confidence</h3><p>Send a CV that looks professional and gets read.</p></div>
+ </div>
+</div></section>
+
+<section class="price-sec" id="pricing"><div class="wrap">
+ <h2>Launch prices</h2><p class="sub">We just opened, so these prices are for the launch only.</p>
+ <div class="prices">
+  <div class="price" role="button" tabindex="0" data-plan="English CV - 75 EGP"><span class="tag">LAUNCH PRICE</span><h3>English CV</h3><div class="amt">75</div><div class="cur">EGP</div><div class="order">Order now</div></div>
+  <div class="price" role="button" tabindex="0" data-plan="Arabic &amp; English CV + extras - 125 EGP"><span class="tag">LAUNCH PRICE</span><h3>Arabic &amp; English CV + extras</h3><div class="amt">125</div><div class="cur">EGP</div><div class="order">Order now</div></div>
+ </div>
+ <p class="note">Click a price to order. Prices may change after the launch period.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <div class="about">
+  <div>
+   <h2>CVs for everyone</h2>
+   <p>Skillora is a CV design brand. We believe a great CV should be within reach of every job seeker, whether you are a fresh graduate or an experienced professional.</p>
+   <p>We write in Arabic and English, keep the layout modern, and make sure your CV works for both people and ATS software.</p>
+   <div class="who"><span>Fresh grads</span><span>Experienced pros</span><span>Arabic CVs</span><span>English CVs</span></div>
+  </div>
+  <div class="stat">Your next step starts with a great CV.<small>Skillora, professional CVs in Arabic &amp; English.</small></div>
+ </div>
+</div></section>
+
+<div class="contact" id="contact"><div class="wrap">
+ <h2>Ready to start?</h2>
+ <p>Send us all the details here and we will take it from there.</p>
+ <a class="btn" href="#" data-plan="General message">Send us a message</a>
+ <div class="mail">Or email us: skilloracv1@gmail.com</div>
+</div></div>
+<footer>&copy; Skillora. Professional CV design in Arabic &amp; English.</footer>
+<div class="modal" id="modal"><div class="box">
+ <button class="x" id="close" aria-label="Close">&times;</button>
+ <h3>Place your order</h3><div class="plan" id="planLabel"></div>
+ <form id="form">
+  <input type="hidden" name="plan" id="plan">
+  <label>Your name</label><input name="name" required>
+  <label>Your email</label><input name="email" type="email" required placeholder="you@example.com">
+  <label>Your CV details</label><textarea name="details" required placeholder="Education, experience, skills, the job you want..."></textarea>
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <button class="send" type="submit">Send order on WhatsApp</button>
+  <div class="msg" id="msg"></div>
+ </form>
+</div></div>
+<script>
+// ===== Settings: where orders go =====
+const OWNER_EMAIL = "skilloracv1@gmail.com";
+const WA_NUMBER = "201277485564"; // WhatsApp number that receives orders, no + sign
+// ====================================================
+const modal=document.getElementById('modal'),form=document.getElementById('form'),msg=document.getElementById('msg');
+function openModal(plan){document.getElementById('plan').value=plan;document.getElementById('planLabel').innerHTML=plan;msg.textContent='';modal.classList.add('open')}
+document.querySelectorAll('[data-plan]').forEach(el=>{
+ const go=e=>{e.preventDefault();openModal(el.dataset.plan.replace(/&amp;/g,'&'))};
+ el.addEventListener('click',go);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter')go(e)});
+});
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(form));
+ const text='New Skillora order\nPlan: '+d.plan+'\nName: '+d.name+'\nEmail: '+d.email+'\n\nCV details:\n'+d.details;
+ window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text),'_blank');
+ msg.innerHTML='WhatsApp is opening with your order. Just press Send there. Or <a href="mailto:'+OWNER_EMAIL+'?subject='+encodeURIComponent('Skillora order: '+d.plan)+'&body='+encodeURIComponent(text)+'">send it by email instead</a>.';
+});
+</script>
+</body>
+</html>
